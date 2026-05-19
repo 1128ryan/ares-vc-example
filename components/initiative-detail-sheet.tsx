@@ -46,7 +46,7 @@ export function InitiativeDetailSheet({
         {initiative && portco && (
           <div className="flex flex-col h-full">
             {/* Header */}
-            <div className="px-6 pt-5 pb-4 border-b border-slate-200">
+            <div className="px-4 sm:px-6 pt-5 pb-4 border-b border-slate-200">
               <div className="flex items-center gap-2 mb-2">
                 <PortcoBadge portcoId={initiative.portcoId} />
                 <ValueDriverBadge driver={initiative.valueDriver} />
@@ -62,26 +62,26 @@ export function InitiativeDetailSheet({
 
             <div className="flex-1 overflow-y-auto thin-scroll">
               {/* Exit Thesis Link callout */}
-              <section className="bg-slate-50 border-b border-slate-200 px-6 py-4">
+              <section className="bg-slate-50 border-b border-slate-200 px-4 sm:px-6 py-4">
                 <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-slate-500 font-semibold mb-2">
                   <Target className="h-3 w-3" />
                   Exit Thesis Link
                 </div>
                 <p className="text-sm text-slate-800 leading-snug">{initiative.exitThesisLink}</p>
-                <div className="mt-3 flex items-center gap-4">
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
                   <div>
                     <div className="text-[10px] uppercase tracking-wide text-slate-500">Value at Stake</div>
                     <div className="text-base font-semibold tabular text-slate-900">
                       {fmtValueAtStake(initiative.thesisValueAtStake, initiative.valueAtStakeUnit)}
                     </div>
                   </div>
-                  <Separator orientation="vertical" className="h-8" />
+                  <Separator orientation="vertical" className="h-8 hidden sm:block" />
                   <div>
                     <div className="text-[10px] uppercase tracking-wide text-slate-500">Months to Exit</div>
                     <MonthsToExit months={portco.monthsToExit} size="md" />
                   </div>
-                  <Separator orientation="vertical" className="h-8" />
-                  <div>
+                  <Separator orientation="vertical" className="h-8 hidden sm:block" />
+                  <div className="min-w-0 flex-1 basis-full sm:basis-auto">
                     <div className="text-[10px] uppercase tracking-wide text-slate-500">Pillar</div>
                     <div className="text-xs font-medium text-slate-800">{initiative.pillar}</div>
                   </div>
@@ -89,7 +89,7 @@ export function InitiativeDetailSheet({
               </section>
 
               {/* KPIs */}
-              <section className="px-6 py-4 border-b border-slate-100">
+              <section className="px-4 sm:px-6 py-4 border-b border-slate-100">
                 <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-slate-500 font-semibold mb-3">
                   <TrendingUp className="h-3 w-3" />
                   KPIs
@@ -102,12 +102,12 @@ export function InitiativeDetailSheet({
               </section>
 
               {/* Governance */}
-              <section className="px-6 py-4 border-b border-slate-100">
+              <section className="px-4 sm:px-6 py-4 border-b border-slate-100">
                 <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-slate-500 font-semibold mb-3">
                   <Users className="h-3 w-3" />
                   Governance
                 </div>
-                <div className="grid grid-cols-2 gap-4 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div>
                     <div className="text-[10px] uppercase text-slate-500 tracking-wide">Steerco</div>
                     <div className="font-medium text-slate-800 mt-0.5">{steerco?.name}</div>
@@ -124,7 +124,7 @@ export function InitiativeDetailSheet({
               </section>
 
               {/* Latest Update */}
-              <section className="px-6 py-4 border-b border-slate-100">
+              <section className="px-4 sm:px-6 py-4 border-b border-slate-100">
                 <div className="text-[10px] uppercase tracking-wide text-slate-500 font-semibold mb-2">
                   Latest Update · {shortDate(initiative.lastUpdateDate)}
                 </div>
@@ -133,7 +133,7 @@ export function InitiativeDetailSheet({
 
               {/* Risks */}
               {initiative.risks.length > 0 && (
-                <section className="px-6 py-4 border-b border-slate-100">
+                <section className="px-4 sm:px-6 py-4 border-b border-slate-100">
                   <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-slate-500 font-semibold mb-3">
                     <AlertTriangle className="h-3 w-3" />
                     Risks
@@ -150,7 +150,7 @@ export function InitiativeDetailSheet({
               )}
 
               {/* Milestones */}
-              <section className="px-6 py-4 border-b border-slate-100">
+              <section className="px-4 sm:px-6 py-4 border-b border-slate-100">
                 <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-slate-500 font-semibold mb-3">
                   <Calendar className="h-3 w-3" />
                   Milestone Timeline
@@ -184,8 +184,8 @@ export function InitiativeDetailSheet({
               </section>
 
               {/* Owner / Sponsor */}
-              <section className="px-6 py-4">
-                <div className="grid grid-cols-2 gap-3">
+              <section className="px-4 sm:px-6 py-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <PersonCard label="Initiative Owner" name={initiative.owner.name} title={initiative.owner.title} org={initiative.owner.company} />
                   <PersonCard label="Ares Sponsor" name={initiative.aresSponsor} title="Sponsor" org="Ares" />
                 </div>

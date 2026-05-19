@@ -72,7 +72,7 @@ export default function Dashboard() {
   return (
     <div className="space-y-6">
       {/* Row 1: KPI strip */}
-      <div className="grid grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <KpiTile
           label="Initiatives in flight"
           value={<span>{inFlight}</span>}
@@ -125,7 +125,7 @@ export default function Dashboard() {
       </div>
 
       {/* Row 2: Portco summary cards */}
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         {filteredPortcos.map((p) => {
           const port = filteredInitiatives.filter((i) => i.portcoId === p.id);
           const portOn = port.filter((i) => i.status === "On Track").length;
@@ -211,8 +211,8 @@ export default function Dashboard() {
       </div>
 
       {/* Row 3: Needs Attention + Upcoming Governance */}
-      <div className="grid grid-cols-3 gap-3">
-        <Card className="col-span-2">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+        <Card className="lg:col-span-2">
           <CardHeader>
             <div className="flex items-center justify-between">
               <CardTitle className="inline-flex items-center gap-1.5">

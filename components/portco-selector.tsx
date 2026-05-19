@@ -29,7 +29,7 @@ export function PortcoSelector() {
 
   return (
     <Select value={current} onValueChange={onChange}>
-      <SelectTrigger className="min-w-[230px]">
+      <SelectTrigger className="w-full sm:min-w-[230px] sm:w-auto">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

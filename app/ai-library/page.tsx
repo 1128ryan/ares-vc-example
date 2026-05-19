@@ -43,13 +43,13 @@ export default function AILibraryPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="serif text-2xl text-slate-900">AI Use Case Library</h2>
+        <h2 className="serif text-xl sm:text-2xl text-slate-900">AI Use Case Library</h2>
         <p className="text-xs text-slate-500 mt-1 max-w-2xl">
           Cross-portfolio AI use case inventory. Patterns identified here become reusable plays across new control positions.
         </p>
       </div>
 
-      <div className="grid grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <KpiTile label="Use cases" value={total} />
         <KpiTile label="Scaled" value={scaled} sublabel="In production, value flowing" />
         <KpiTile label="In pilot" value={inPilot} sublabel="Active POCs" />
@@ -64,7 +64,7 @@ export default function AILibraryPage() {
         </TabsList>
 
         <TabsContent value="grid">
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {filtered.map((u) => (
               <UseCaseCard key={u.id} uc={u} />
             ))}
@@ -78,7 +78,7 @@ export default function AILibraryPage() {
             return (
               <div key={fn} className="mb-4">
                 <h3 className="text-xs font-semibold text-slate-700 uppercase tracking-wide mb-2">{fn} ({items.length})</h3>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {items.map((u) => <UseCaseCard key={u.id} uc={u} />)}
                 </div>
               </div>
@@ -93,7 +93,7 @@ export default function AILibraryPage() {
             return (
               <div key={m} className="mb-4">
                 <h3 className="text-xs font-semibold text-slate-700 uppercase tracking-wide mb-2">{m} ({items.length})</h3>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {items.map((u) => <UseCaseCard key={u.id} uc={u} />)}
                 </div>
               </div>

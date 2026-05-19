@@ -17,7 +17,7 @@ export default function GovernancePage() {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="serif text-2xl text-slate-900">Governance</h2>
+        <h2 className="serif text-xl sm:text-2xl text-slate-900">Governance</h2>
         <p className="text-xs text-slate-500 mt-1">
           Portfolio → portco steerco → task force → initiative. Cadence is calibrated to hold phase and risk.
         </p>
@@ -34,7 +34,7 @@ export default function GovernancePage() {
         </TabsList>
 
         <TabsContent value="steercos">
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredSteercos.map((s) => (
               <SteercoCard key={s.id} steerco={s} />
             ))}
@@ -42,7 +42,7 @@ export default function GovernancePage() {
         </TabsContent>
 
         <TabsContent value="taskforces">
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredTaskForces.map((t) => (
               <TaskForceCard key={t.id} tf={t} />
             ))}

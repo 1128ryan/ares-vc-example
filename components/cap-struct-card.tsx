@@ -20,7 +20,7 @@ export function CapStructCard({ snap }: { snap: CapStructSnapshot }) {
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Top metrics */}
-        <div className="grid grid-cols-4 gap-3 text-xs">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
           <Metric label="Total Debt" value={fmtMoney(snap.totalDebt)} />
           <Metric label="Net Debt" value={fmtMoney(snap.netDebt)} />
           <Metric label="Net Leverage" value={fmtLeverage(snap.netLeverage)} sub={`Exit target ${fmtLeverage(snap.exitLeverageTarget)}`} />

@@ -12,10 +12,10 @@ export default function CompaniesPage() {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="serif text-2xl text-slate-900">Companies</h2>
+        <h2 className="serif text-xl sm:text-2xl text-slate-900">Companies</h2>
         <p className="text-xs text-slate-500 mt-1">Three control positions across opportunistic credit.</p>
       </div>
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         {portcos.map((p) => {
           const elapsedPct = Math.round((p.monthsInHold / p.totalHoldMonths) * 100);
           return (

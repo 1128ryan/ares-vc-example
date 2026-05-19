@@ -9,7 +9,7 @@ export default function BenchmarkingPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="serif text-2xl text-slate-900">Benchmarking</h2>
+        <h2 className="serif text-xl sm:text-2xl text-slate-900">Benchmarking</h2>
         <p className="text-xs text-slate-500 mt-1 max-w-2xl">
           Cross-portfolio operating benchmarks vs. industry. Outliers flag portfolio learning opportunities — what
           one portco does well becomes a play for the others.
@@ -56,7 +56,7 @@ export default function BenchmarkingPage() {
       </Card>
 
       {/* Per-portco learning cards */}
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         {portcos.map((p) => {
           const best: string[] = [];
           const learn: string[] = [];

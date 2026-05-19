@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Source_Serif_4 } from "next/font/google";
 import { Suspense } from "react";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -25,6 +25,11 @@ export const metadata: Metadata = {
     "Portfolio Optimization command center for the opportunistic credit group.",
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -36,7 +41,7 @@ export default function RootLayout({
             <Header />
             <Nav />
           </Suspense>
-          <main className="mx-auto max-w-[1440px] px-6 py-6">
+          <main className="mx-auto max-w-[1440px] px-3 sm:px-6 py-4 sm:py-6">
             <Suspense fallback={null}>{children}</Suspense>
           </main>
         </TooltipProvider>

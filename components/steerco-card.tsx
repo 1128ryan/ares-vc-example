@@ -159,7 +159,7 @@ function SteercoDetailDialog({ steerco }: { steerco: Steerco }) {
     (i) => i.steercoId === steerco.id,
   );
   return (
-    <div className="p-6 max-h-[80vh] overflow-y-auto thin-scroll">
+    <div className="p-4 sm:p-6 max-h-[88vh] overflow-y-auto thin-scroll">
       <div className="flex items-center gap-2 mb-2">
         <PortcoBadge portcoId={steerco.portcoId} />
         <span className="text-[10px] uppercase tracking-wide text-slate-500">{steerco.cadence}</span>
@@ -168,7 +168,7 @@ function SteercoDetailDialog({ steerco }: { steerco: Steerco }) {
       <p className="text-xs text-slate-500 mt-1">{portco.name}</p>
       <Separator className="my-4" />
 
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
           <h4 className="text-[10px] uppercase tracking-wide text-slate-500 font-semibold mb-2">Members</h4>
           <ul className="space-y-1.5">

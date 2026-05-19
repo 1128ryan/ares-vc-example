@@ -64,9 +64,9 @@ export default function InitiativesPage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-end justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
-          <h2 className="serif text-2xl text-slate-900">Initiatives</h2>
+          <h2 className="serif text-xl sm:text-2xl text-slate-900">Initiatives</h2>
           <p className="text-xs text-slate-500 mt-1">
             {filtered.length} of {initiatives.length} initiatives across {portcos.length} control positions
           </p>
@@ -75,7 +75,7 @@ export default function InitiativesPage() {
       </div>
 
       {/* Sticky filter bar */}
-      <div className="sticky top-0 z-10 -mx-6 px-6 py-3 bg-slate-50/95 backdrop-blur border-y border-slate-200">
+      <div className="sticky top-0 z-10 -mx-3 sm:-mx-6 px-3 sm:px-6 py-3 bg-slate-50/95 backdrop-blur border-y border-slate-200">
         <div className="flex items-center gap-2 flex-wrap">
           <Select value={valueDriver} onValueChange={setValueDriver}>
             <SelectTrigger className="min-w-[140px]"><SelectValue placeholder="Value Driver" /></SelectTrigger>

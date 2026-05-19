@@ -80,7 +80,8 @@ export function ExitBridgeChart({ bridge }: { bridge: ExitBridge }) {
         </div>
       </CardHeader>
       <CardContent>
-        <div className="h-[340px] w-full">
+        <div className="h-[360px] sm:h-[340px] w-full overflow-x-auto thin-scroll">
+          <div className="h-full" style={{ minWidth: Math.max(data.length * 70, 320) }}>
           <ResponsiveContainer>
             <BarChart data={data} margin={{ top: 20, right: 20, bottom: 80, left: 10 }}>
               <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" vertical={false} />
@@ -116,10 +117,11 @@ export function ExitBridgeChart({ bridge }: { bridge: ExitBridge }) {
               </Bar>
             </BarChart>
           </ResponsiveContainer>
+          </div>
         </div>
 
         {/* Legend + multiples math */}
-        <div className="mt-3 flex items-center gap-4 text-[10px] text-slate-500">
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-slate-500">
           {Object.entries(statusColor).map(([k, v]) => (
             <span key={k} className="inline-flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-sm" style={{ background: v }} /> {k}
@@ -128,19 +130,19 @@ export function ExitBridgeChart({ bridge }: { bridge: ExitBridge }) {
         </div>
 
         <div className="mt-4 rounded-sm border border-slate-200 bg-slate-50 px-4 py-3">
-          <div className="grid grid-cols-5 gap-3 text-xs items-center">
+          <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 sm:gap-3 text-xs sm:items-center">
             <div>
               <div className="text-[10px] uppercase tracking-wide text-slate-500">Entry EBITDA</div>
               <div className="text-base font-semibold tabular text-slate-900">{fmtMoney(bridge.entryEbitda)}</div>
             </div>
-            <div className="text-center text-slate-400 text-xs">×</div>
+            <div className="hidden sm:block text-center text-slate-400 text-xs">×</div>
             <div>
               <div className="text-[10px] uppercase tracking-wide text-slate-500">Entry → Exit Multiple</div>
               <div className="text-base font-semibold tabular text-slate-900">
                 {fmtLeverage(bridge.entryMultiple)} <span className="text-slate-400">→</span> {fmtLeverage(bridge.exitMultiple)}
               </div>
             </div>
-            <div className="text-center text-slate-400 text-xs">=</div>
+            <div className="hidden sm:block text-center text-slate-400 text-xs">=</div>
             <div>
               <div className="text-[10px] uppercase tracking-wide text-slate-500">Implied Exit EV</div>
               <div className="text-base font-semibold tabular text-slate-900">

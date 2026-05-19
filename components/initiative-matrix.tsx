@@ -49,7 +49,7 @@ export function InitiativeMatrix({
       <div className="text-[10px] uppercase tracking-wide text-slate-500 mb-3">
         Stage × Value at Stake — bubble size = $ value; color = RAG
       </div>
-      <div className="h-[480px] w-full">
+      <div className="h-[380px] sm:h-[480px] w-full">
         <ResponsiveContainer>
           <ScatterChart margin={{ top: 16, right: 24, bottom: 24, left: 24 }}>
             <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" />
@@ -95,7 +95,7 @@ export function InitiativeMatrix({
           </ScatterChart>
         </ResponsiveContainer>
       </div>
-      <div className="mt-3 flex items-center gap-4 text-[10px] text-slate-500">
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-slate-500">
         {Object.entries(statusColor).map(([k, v]) => (
           <span key={k} className="inline-flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full" style={{ background: v }} /> {k}

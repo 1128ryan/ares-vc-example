@@ -54,24 +54,24 @@ export default function CompanyPage({ params }: { params: { id: string } }) {
       {/* Header block */}
       <Card>
         <CardContent className="py-5">
-          <div className="grid grid-cols-3 gap-6">
-            <div className="col-span-2">
-              <div className="flex items-center gap-2 mb-2">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6">
+            <div className="lg:col-span-2">
+              <div className="flex flex-wrap items-center gap-2 mb-2">
                 <HoldPhaseBadge phase={portco.holdPhase} />
                 <span className="text-[10px] uppercase tracking-wide text-slate-500 font-medium">
                   {portco.sector}
                 </span>
               </div>
-              <h2 className="serif text-2xl text-slate-900">{portco.name}</h2>
+              <h2 className="serif text-xl sm:text-2xl text-slate-900">{portco.name}</h2>
               <p className="text-sm text-slate-700 leading-relaxed mt-2 max-w-3xl">{portco.situation}</p>
-              <div className="flex items-center gap-4 mt-3 text-[11px] text-slate-600">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-3 text-[11px] text-slate-600">
                 <span><b className="text-slate-900 tabular">{portco.aresEquityStake}%</b> Ares equity</span>
                 <span>{portco.boardSeats}</span>
                 <span>Entry {shortDate(portco.entryDate)}</span>
-                <span>Cap structure at entry: {portco.capitalStructure}</span>
+                <span className="basis-full lg:basis-auto">Cap structure at entry: {portco.capitalStructure}</span>
               </div>
             </div>
-            <div className="border-l border-slate-200 pl-6">
+            <div className="lg:border-l border-slate-200 lg:pl-6 pt-4 lg:pt-0 border-t lg:border-t-0">
               <div className="text-[10px] uppercase tracking-wide text-slate-500">Hold Timeline</div>
               <div className="mt-2 flex items-baseline gap-2">
                 <MonthsToExit months={portco.monthsToExit} size="lg" />
@@ -90,7 +90,7 @@ export default function CompanyPage({ params }: { params: { id: string } }) {
       </Card>
 
       {/* KPI row */}
-      <div className="grid grid-cols-6 gap-3">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
         <KpiTile label="Entry EBITDA" value={fmtMoney(portco.entryEbitda)} />
         <KpiTile label="Current EBITDA" value={fmtMoney(portco.currentEbitda)} sublabel={`${portco.currentEbitda > portco.entryEbitda ? "+" : ""}${(portco.currentEbitda - portco.entryEbitda).toFixed(1)} from entry`} />
         <KpiTile label="Exit Target EBITDA" value={fmtMoney(portco.exitTargetEbitda)} sublabel={`+${(portco.exitTargetEbitda - portco.currentEbitda).toFixed(1)} to go`} />
@@ -100,11 +100,11 @@ export default function CompanyPage({ params }: { params: { id: string } }) {
       </div>
 
       {/* Cap structure + Exit bridge */}
-      <div className="grid grid-cols-5 gap-3">
-        <div className="col-span-2">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-3">
+        <div className="lg:col-span-2">
           <CapStructCard snap={capStruct} />
         </div>
-        <div className="col-span-3">
+        <div className="lg:col-span-3">
           <ExitBridgeChart bridge={bridge} />
         </div>
       </div>
@@ -112,7 +112,7 @@ export default function CompanyPage({ params }: { params: { id: string } }) {
       {/* Thesis pillars */}
       <div>
         <h3 className="text-sm font-semibold text-slate-900 mb-3">Thesis pillars</h3>
-        <div className="grid grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {portco.thesisPillars.map((pillar) => {
             const pillarInits = inits.filter((i) => i.pillar === pillar);
             const totalAtStake = pillarInits
@@ -154,7 +154,7 @@ export default function CompanyPage({ params }: { params: { id: string } }) {
       </div>
 
       {/* Governance summary */}
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
         {steerco && (
           <Card>
             <CardHeader>
@@ -170,14 +170,14 @@ export default function CompanyPage({ params }: { params: { id: string } }) {
             </CardContent>
           </Card>
         )}
-        <Card className="col-span-2">
+        <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle className="inline-flex items-center gap-1.5">
               <Calendar className="h-3.5 w-3.5 text-slate-500" /> Task forces ({portTaskForces.length})
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {portTaskForces.map((t) => (
                 <div key={t.id} className="rounded-sm border border-slate-200 px-3 py-2">
                   <div className="text-xs font-semibold text-slate-900 leading-snug">{t.name}</div>
